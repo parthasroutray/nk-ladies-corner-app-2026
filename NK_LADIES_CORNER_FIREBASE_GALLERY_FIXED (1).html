@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#9c1458">
+<title>NK LADIES CORNER | Parabil</title>
+<style>
+:root{--p:#9c1458;--pl:#fdf2f8;--a:#f59e0b;--bg:#f5f5f7;--card:#fff;--txt:#1f2937;--muted:#6b7280;--line:#e5e7eb;--green:#15803d;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--bg);color:var(--txt);padding-bottom:76px}
+header{background:var(--p);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 7px #0002}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand h1{font-size:17px;font-weight:850;letter-spacing:.4px}.brand p{font-size:11px;opacity:.9}
+.head-actions{display:flex;gap:6px}.smallbtn{border:0;border-radius:7px;padding:7px 9px;background:#ffffff26;color:white;font-weight:700;font-size:12px}
+.banner{padding:9px 12px;text-align:center;background:#fef3c7;color:#92400e;font-weight:750;font-size:12px}
+.section{display:none;padding:12px}.section.active{display:block}.search{background:white;padding:10px 12px}.search input,.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fafafa;font-size:14px}
+.cats{display:flex;gap:7px;overflow:auto;padding:9px 12px;background:#fff;border-bottom:1px solid var(--line)}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:650}.chip.active{background:var(--p);color:white;border-color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.card{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px #00008}.photo{width:100%;height:140px;object-fit:cover;background:#f3f4f6}.body{padding:9px;display:flex;flex-direction:column;flex:1}.cat{font-size:10px;color:var(--p);font-weight:800;text-transform:uppercase}.name{font-size:13px;font-weight:700;margin:4px 0;line-height:1.3}.price{font-weight:850;font-size:15px;margin-top:auto}.mrp{font-size:11px;color:var(--muted);text-decoration:line-through;font-weight:400;margin-left:4px}.stock{font-size:11px;margin-top:4px;color:var(--green)}.low{color:#b45309}.out{color:#dc2626}
+.btn{display:block;width:100%;border:0;border-radius:7px;padding:9px;margin-top:8px;text-align:center;text-decoration:none;font-size:12.5px;font-weight:750;cursor:pointer}.primary{background:var(--p);color:#fff}.outline{background:var(--pl);color:var(--p);border:1px solid #f9a8d4}.whatsapp{background:var(--wa);color:white}.dark{background:#111827;color:white}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.title{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}.bar{height:8px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:9px 0}.fill{height:100%;background:var(--green);width:0}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 0}.nav button{border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;padding:2px 6px}.nav button.active{color:var(--p)}.nav b{font-size:18px}.count{position:absolute;top:-3px;right:-1px;background:var(--p);color:white;border-radius:20px;padding:1px 5px;font-size:9px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.listitem{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:#fafafa;font-weight:800}
+.summary{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}.sumrow{display:flex;justify-content:space-between;font-size:13px;margin:6px 0}.total{border-top:1px dashed var(--line);padding-top:9px;font-size:16px;font-weight:850}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}.modalbox{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:white;border-radius:13px;padding:15px}.modalhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}.close{border:0;background:none;font-size:24px;color:var(--muted)}.field{margin:9px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:4px}.field input,.field select{background:white}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:7px}.adminrow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.danger{border:0;background:#fee2e2;color:#b91c1c;padding:6px 8px;border-radius:5px;font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}.notice{padding:9px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;font-size:11px;color:#9a3412;line-height:1.45;margin:8px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:175px}main{max-width:900px;margin:auto}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><h1>NK LADIES CORNER</h1><p>At-Parabil, Po-Kandarpur, Dist-Cuttack</p></div><div class="head-actions"><button class="smallbtn" id="userBtn" onclick="openLogin()">👤 Login</button><button class="smallbtn" onclick="openAdmin()">⚙ Admin</button></div></div></header>
+<div class="banner" id="banner">🎁 Free Gift on ₹399+ | Mega Gift on ₹599+ | Regular Customer Benefits!</div>
+<main>
+<section id="tab-catalog" class="section active">
+<div class="search"><input id="search" placeholder="Search cosmetics, bangles, jewellery, stationery..." oninput="renderCatalog()"></div>
+<div class="cats" id="cats"></div><div class="grid" id="products"></div>
+</section>
+<section id="tab-trending" class="section"><div class="title">🔥 Trending Fashion & Deals</div><p class="muted">Handpicked online styles and partner deals curated by NK Ladies Corner.</p><div class="grid" id="deals"></div></section>
+<section id="tab-inquiry" class="section">
+<div class="title">🛍️ Your Store Inquiry List <button class="danger" onclick="clearCart()">Clear all</button></div>
+<div class="box"><b id="giftText" style="font-size:12px;color:var(--p)">Add items worth ₹399 to unlock a free gift!</b><div class="bar"><div class="fill" id="giftFill"></div></div><div class="row muted"><span>₹0</span><span>🎁 ₹399</span><span>🎉 ₹599</span></div></div>
+<div id="cartItems"></div><div class="summary" id="summary" hidden><div class="sumrow"><span>Subtotal</span><b id="subtotal"></b></div><div class="sumrow" id="discountRow" hidden><span>Regular customer discount</span><b id="discount"></b></div><div class="sumrow"><span>Offer</span><b id="offer"></b></div><div class="sumrow total"><span>Estimated total</span><b id="final"></b></div><p class="muted">Showcase only. Confirm stock and final price with the store. No online payment is taken here.</p><button class="btn whatsapp" onclick="sendInquiry()">📲 Send Inquiry on WhatsApp</button></div>
+</section>
+<section id="tab-store" class="section">
+<div class="box"><h3 style="color:var(--p);font-size:14px;margin-bottom:7px">🎁 NK Member Rewards</h3><div id="memberInfo" class="muted">Login to see your points and rewards.</div><button class="btn outline" onclick="openLogin()">Member Login</button></div>
+<div class="box"><h3 style="color:var(--p);font-size:14px;margin-bottom:7px">Special Store Scheme</h3><p class="muted">• Purchases ₹399–₹598: assured surprise gift at counter.<br>• Purchases ₹599+: mega free gift at counter.<br>• Members: 10% discount on purchases below ₹399 (confirm at counter).<br>• Earn 1 loyalty point for every ₹10 of eligible purchase.</p></div>
+<div class="box"><h3 style="color:var(--p);font-size:14px;margin-bottom:7px">📍 Visit Our Store</h3><p class="muted"><b>NK LADIES CORNER</b><br>At-Parabil, Po-Kandarpur, Dist-Cuttack, Odisha<br>Call / WhatsApp: <b>+91 94376 49596</b></p><a class="btn outline" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parabil+Kandarpur+Cuttack+Odisha">🗺 Open Store Map</a><a class="btn whatsapp" target="_blank" href="https://wa.me/919437649596?text=Hello%20NK%20Ladies%20Corner">💬 Chat on WhatsApp</a><button class="btn primary" onclick="openQR()">📱 View Store UPI QR</button></div>
+</section>
+</main>
+<nav class="nav"><button class="active" onclick="tab('catalog',this)"><b>🏪</b>Catalog</button><button onclick="tab('trending',this)"><b>🔥</b>Trending</button><button onclick="tab('inquiry',this)"><b>🛍️</b>Inquiry<span class="count" id="cartCount">0</span></button><button onclick="tab('store',this)"><b>🎁</b>Rewards</button></nav>
+
+<div class="modal" id="loginModal"><div class="modalbox"><div class="modalhead"><b>NK Member Login</b><button class="close" onclick="closeModal('loginModal')">×</button></div><div id="loginForm"><div class="field"><label>Your name</label><input id="custName" placeholder="Full name"></div><div class="field"><label>Mobile number</label><input id="custPhone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div><p class="muted">No OTP. This creates a member profile on this device/account. Your mobile number is not verified.</p><button class="btn primary" onclick="loginCustomer()">Continue</button></div><div id="loggedArea" hidden><p id="welcome"></p><button class="btn outline" onclick="logout()">Logout</button></div></div></div>
+
+<div class="modal" id="qrModal"><div class="modalbox" style="text-align:center"><div class="modalhead"><b>Store UPI QR</b><button class="close" onclick="closeModal('qrModal')">×</button></div><p class="muted">Scan at the store counter. Verify the payee name before payment.</p><img style="width:210px;max-width:100%;margin:12px auto" alt="UPI QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3D9437649596%40upi%26pn%3DNK%2520LADIES%2520CORNER%26cu%3DINR"><p class="muted">NK LADIES CORNER • Kandarpur, Cuttack</p></div></div>
+
+<div class="modal" id="adminModal"><div class="modalbox"><div class="modalhead"><b>Owner Admin Panel</b><button class="close" onclick="closeModal('adminModal')">×</button></div>
+<div id="adminLock"><div class="field"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN"></div><button class="btn primary" onclick="unlockAdmin()">Unlock</button><p class="notice">Default PIN is Navya@Kavya. Change it before public launch. A PIN stored in browser code is not secure for a public production app.</p></div>
+<div id="adminContent" hidden>
+<div class="field"><label>Offer banner</label><input id="bannerInput"></div><button class="btn outline" onclick="saveBanner()">Save banner</button><hr>
+<h4 style="font-size:13px">➕ Add / update product</h4><div class="field"><label>Product name</label><input id="pName" placeholder="Product name"></div><div class="field"><label>Category</label><select id="pCat"><option>Cosmetics</option><option>Jewelry</option><option>Bangles</option><option>Bracelets</option><option>Chains</option><option>Mangalsutra</option><option>Alata & Bindi</option><option>Deo & Fragrance</option><option>Hair Accessories</option><option>Handbags</option><option>Stationery</option></select></div><div class="twocol"><div class="field"><label>Selling price ₹</label><input id="pPrice" type="number" min="0"></div><div class="field"><label>MRP ₹</label><input id="pMrp" type="number" min="0"></div></div><div class="twocol"><div class="field"><label>Stock quantity</label><input id="pStock" type="number" min="0" value="5"></div><div class="field"><label>Low-stock alert at</label><input id="pLow" type="number" min="0" value="3"></div></div><div class="field"><label>Product photo</label>
+<div class="twocol"><button type="button" class="btn primary" onclick="document.getElementById('pCamera').click()">📷 Take Photo</button><button type="button" class="btn outline" onclick="document.getElementById('pGallery').click()">🖼️ Choose from Gallery</button></div>
+<input id="pCamera" type="file" accept="image/*" capture="environment" hidden>
+<input id="pGallery" type="file" accept="image/*" hidden>
+<p id="photoChoice" class="muted">No photo selected.</p></div><div class="field"><label>Or paste image URL</label><input id="pImageUrl" placeholder="https://..."></div><button class="btn primary" onclick="addProduct()">Add product</button><div id="adminProducts"></div>
+<hr><h4 style="font-size:13px">🔥 Add trending affiliate deal</h4><div class="field"><label>Deal title</label><input id="dTitle"></div><div class="twocol"><div class="field"><label>Display price</label><input id="dPrice" placeholder="₹499"></div><div class="field"><label>Buy link</label><input id="dLink" placeholder="https://..."></div></div><div class="field"><label>Image URL</label><input id="dImg"></div><button class="btn dark" onclick="addDeal()">Add deal</button><div id="adminDeals"></div>
+<hr><h4 style="font-size:13px">🧾 Record a walk-in purchase / award points</h4><div class="field"><label>Customer mobile number</label><input id="salePhone" inputmode="numeric" maxlength="10"></div><div class="field"><label>Eligible purchase amount ₹</label><input id="saleAmount" type="number" min="0"></div><div class="field"><label>Redeem points (optional)</label><input id="redeemPoints" type="number" min="0" value="0"></div><button class="btn primary" onclick="recordSale()">Record purchase & update points</button><p class="muted">Points earned = floor(purchase amount ÷ 10). Redemption value: 1 point = ₹1, subject to store approval.</p><div id="adminMembers" class="muted"></div>
+<hr><div class="field"><label>Change Admin PIN</label><input id="newPin" type="password" placeholder="New PIN (minimum 6 digits)"></div><button class="btn outline" onclick="changePin()">Change PIN</button>
+</div></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getFirestore, collection, getDocs, doc, setDoc, deleteDoc, getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* FIREBASE SETUP:
+   Paste your Firebase web-app config below. If left blank, this app uses this
+   browser's localStorage. Firestore security rules are required before public use.
+*/
+const firebaseConfig = {
+  apiKey: "AIzaSyDUWY6dBa2_KSI2Ncb_IyyZq4bcFZ0d-n4",
+  authDomain: "nk-ladies-corner-1.firebaseapp.com",
+  projectId: "nk-ladies-corner-1",
+  storageBucket: "nk-ladies-corner-1.firebasestorage.app",
+  messagingSenderId: "717427576782",
+  appId: "1:717427576782:web:f244ff425cf5ee1b68659f",
+  measurementId: "G-JXMLVR2K1J"
+};
+let db = null;
+try {
+  const firebaseApp = initializeApp(firebaseConfig);
+  db = getFirestore(firebaseApp);
+} catch (e) {
+  console.error("Firebase initialization failed:", e);
+  alert("Firebase could not start. The app will use this browser's local storage.");
+}
+
+const PHONE = "919437649596";
+const DEFAULT_PRODUCTS = [
+{id:1,name:"Lakme Rose Face Powder",cat:"Cosmetics",price:165,mrp:195,stock:8,low:3,img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80"},
+{id:2,name:"Bridal Velvet Bangle Set",cat:"Bangles",price:240,mrp:320,stock:6,low:3,img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80"},
+{id:3,name:"Gold Plated Jhumka Earrings",cat:"Jewelry",price:149,mrp:220,stock:5,low:2,img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&q=80"},
+{id:4,name:"Pearl Hair Claw Clips",cat:"Hair Accessories",price:99,mrp:150,stock:10,low:3,img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80"},
+{id:5,name:"Ladies Sling Bag",cat:"Handbags",price:349,mrp:499,stock:4,low:2,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80"},
+{id:6,name:"Fancy Gel Pen & Diary Combo",cat:"Stationery",price:120,mrp:160,stock:12,low:4,img:"https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&q=80"}
+];
+const DEFAULT_DEALS=[{id:101,title:"Trendy Fashion Deal",price:"See offer",link:"https://www.meesho.com",img:"https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500&q=80"}];
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+let products=read("nklc_products",DEFAULT_PRODUCTS), deals=read("nklc_deals",DEFAULT_DEALS), cart=read("nklc_cart",[]), members=read("nklc_members",[]), current=read("nklc_current",null);
+let banner=localStorage.getItem("nklc_banner")||"🎁 Free Gift on ₹399+ | Mega Gift on ₹599+ | Regular Customer Benefits!";
+let pin=localStorage.getItem("nklc_pin")||"Navya@Kavya", category="All", adminUnlocked=false, cloudReady=!!db;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("nklc_products",JSON.stringify(products));localStorage.setItem("nklc_deals",JSON.stringify(deals));localStorage.setItem("nklc_cart",JSON.stringify(cart));localStorage.setItem("nklc_members",JSON.stringify(members));localStorage.setItem("nklc_current",JSON.stringify(current));localStorage.setItem("nklc_banner",banner);localStorage.setItem("nklc_pin",pin)}
+async function cloudSet(group,id,data){if(!db)return;try{await setDoc(doc(db,group,String(id)),data)}catch(e){console.error(e);alert("Cloud save failed. Check Firestore rules and connection.")}}
+async function cloudDelete(group,id){if(!db)return;try{await deleteDoc(doc(db,group,String(id)))}catch(e){console.error(e);alert("Cloud delete failed. Check Firestore rules.")}}
+async function loadCloud(){
+  if(!db) return;
+  try {
+    const [ps, ds, ms, settingsSnap] = await Promise.all([
+      getDocs(collection(db,"products")),
+      getDocs(collection(db,"deals")),
+      getDocs(collection(db,"members")),
+      getDoc(doc(db,"settings","main"))
+    ]);
+
+    // Keep existing browser data and seed Firestore when a collection is still empty.
+    if (!ps.empty) products = ps.docs.map(x => x.data());
+    else if (products.length) await Promise.all(products.map(p => setDoc(doc(db,"products",String(p.id)),p)));
+
+    if (!ds.empty) deals = ds.docs.map(x => x.data());
+    else if (deals.length) await Promise.all(deals.map(d => setDoc(doc(db,"deals",String(d.id)),d)));
+
+    if (!ms.empty) members = ms.docs.map(x => x.data());
+    else if (members.length) await Promise.all(members.map(m => setDoc(doc(db,"members",String(m.id || m.phone)),m)));
+
+    if (settingsSnap.exists() && settingsSnap.data().banner) {
+      banner = settingsSnap.data().banner;
+      localStorage.setItem("nklc_banner", banner);
+    } else {
+      await setDoc(doc(db,"settings","main"), {banner});
+    }
+    persist();
+    renderAll();
+    console.info("NK LADIES CORNER: Firebase sync completed.");
+  } catch(e) {
+    console.error("Firestore sync failed:", e);
+    alert("Firebase connection or Firestore rules issue. Your browser data is still available. Check Firestore rules and internet connection.");
+  }
+}
+function renderAll(){ $("banner").textContent=banner;updateUserBtn();renderCats();renderCatalog();renderDeals();renderCart();renderMember(); }
+function tab(name,el){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));$("tab-"+name).classList.add("active");el.classList.add("active")}
+window.tab = tab;
+function renderCats(){const cats=["All","Cosmetics","Jewelry","Bangles","Bracelets","Chains","Mangalsutra","Alata & Bindi","Deo & Fragrance","Hair Accessories","Handbags","Stationery"];$("cats").innerHTML=cats.map(c=>`<button class="chip ${category===c?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");$("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderCats();renderCatalog()})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function stockText(p){if((p.stock??0)<=0)return '<span class="out">Out of stock</span>';if(p.stock<=(p.low??3))return `<span class="low">Low stock: ${p.stock}</span>`;return `<span class="stock">In stock: ${p.stock}</span>`}
+function renderCatalog(){const q=$("search").value.toLowerCase();const list=products.filter(p=>(category==="All"||p.cat===category)&&(`${p.name} ${p.cat}`.toLowerCase().includes(q)));$("products").innerHTML=list.length?list.map(p=>`<article class="card"><img class="photo" loading="lazy" src="${esc(p.img||"")}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/500x350?text=NK+Ladies+Corner'"><div class="body"><div class="cat">${esc(p.cat)}</div><div class="name">${esc(p.name)}</div><div class="price">₹${Number(p.price)||0} <span class="mrp">₹${Number(p.mrp)||0}</span></div><div class="muted">${stockText(p)}</div><button class="btn primary" ${p.stock<=0?"disabled":""} onclick="addCart(${Number(p.id)})">${p.stock<=0?"Out of stock":"+ Add to inquiry"}</button></div></article>`).join(""):'<p class="muted">No items found.</p>'}
+window.renderCatalog = renderCatalog;
+function renderDeals(){$("deals").innerHTML=deals.map(d=>`<article class="card"><img class="photo" src="${esc(d.img||"")}" alt="${esc(d.title)}" onerror="this.src='https://placehold.co/500x350?text=Trending+Deal'"><div class="body"><div class="cat">Partner deal</div><div class="name">${esc(d.title)}</div><div class="price">${esc(d.price||"Special offer")}</div><a class="btn dark" href="${safeUrl(d.link)}" target="_blank" rel="noopener">View deal ↗</a></div></article>`).join("")||'<p class="muted">No deals added yet.</p>'}
+function safeUrl(url){try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
+window.addCart=id=>{const p=products.find(x=>x.id===id);if(!p||p.stock<=0)return alert("Currently out of stock.");const i=cart.find(x=>x.id===id);if(i)i.qty++;else cart.push({id,qty:1});persist();renderCart();alert("Added to inquiry list.")};
+window.changeQty=(id,d)=>{const i=cart.find(x=>x.id===id);if(!i)return;const p=products.find(x=>x.id===id);i.qty=Math.max(0,Math.min(i.qty+d,p?.stock??99));if(!i.qty)cart=cart.filter(x=>x.id!==id);persist();renderCart()};
+window.clearCart=()=>{cart=[];persist();renderCart()};
+function renderCart(){const count=cart.reduce((s,x)=>s+x.qty,0);$("cartCount").textContent=count;let total=0;$("cartItems").innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);if(!p)return"";const line=p.price*i.qty;total+=line;return `<div class="listitem"><div><b style="font-size:13px">${esc(p.name)}</b><div class="muted">₹${p.price} × ${i.qty} = ₹${line}</div></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${i.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div></div>`}).join("");const pct=Math.min(100,total/599*100);$("giftFill").style.width=pct+"%";$("giftText").textContent=total>=599?"🎉 Mega gift unlocked!":total>=399?`🎁 Free gift unlocked! Add ₹${599-total} for mega gift.`:`Add ₹${399-total} more to unlock a free gift.`;$("summary").hidden=!cart.length;if(!cart.length)return;let discount=total<399&&current?Math.round(total*.1):0;$("subtotal").textContent="₹"+total;$("discount").textContent="−₹"+discount;$("discountRow").hidden=!discount;$("offer").textContent=total>=599?"Mega free gift":total>=399?"Free gift":discount?"10% member discount":"—";$("final").textContent="₹"+(total-discount)}
+window.sendInquiry=()=>{let total=0;const lines=["*Hello NK LADIES CORNER!*","I would like to check availability of these items:"];cart.forEach((i,n)=>{const p=products.find(x=>x.id===i.id);if(p){total+=p.price*i.qty;lines.push(`${n+1}. ${p.name} | Qty ${i.qty} | ₹${p.price*i.qty}`)}});lines.push(`Subtotal: ₹${total}`);if(total>=599)lines.push("Offer: Mega free gift");else if(total>=399)lines.push("Offer: Free gift");else if(current)lines.push("Member discount may apply at store.");location.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join("\n"))}`}
+window.openLogin=()=>{$("loginModal").classList.add("open");$("loginForm").hidden=!!current;$("loggedArea").hidden=!current;if(current)$("welcome").textContent=`Welcome ${current.name}. Your points: ${current.points||0}`};
+window.loginCustomer=async()=>{const name=$("custName").value.trim(),phone=$("custPhone").value.replace(/\D/g,"");if(!name||!/^[6-9]\d{9}$/.test(phone))return alert("Enter your name and a valid 10-digit Indian mobile number.");let m=members.find(x=>x.phone===phone);if(!m){m={id:phone,name,phone,points:50,welcomeAwarded:true};members.push(m)}else m.name=name;current=m;persist();await cloudSet("members",phone,m);updateUserBtn();renderMember();renderCart();closeModal("loginModal");alert(`Welcome ${name}! Your member account is ready. ${m.welcomeAwarded?"":"50 welcome points added."}`)};
+window.logout=()=>{current=null;persist();updateUserBtn();renderMember();renderCart();closeModal("loginModal")};
+function updateUserBtn(){$("userBtn").textContent=current?"👤 "+current.name.split(" ")[0]:"👤 Login"}
+function renderMember(){const m=current?members.find(x=>x.phone===current.phone)||current:null;$("memberInfo").innerHTML=m?`<b>${esc(m.name)}</b><br>Mobile: ${esc(m.phone)}<br><b style="color:var(--p);font-size:18px">${m.points||0} points</b><br><span class="muted">Earn 1 point for every ₹10 spent. Welcome bonus: 50 points.</span>`:"Login to see your points and rewards."}
+window.openQR=()=>$("qrModal").classList.add("open");
+window.closeModal=id=>$(id).classList.remove("open");
+window.openAdmin=()=>{$("adminModal").classList.add("open");$("adminLock").hidden=false;$("adminContent").hidden=true;$("adminPin").value="";adminUnlocked=false};
+window.unlockAdmin=()=>{if($("adminPin").value!==pin)return alert("Incorrect PIN.");adminUnlocked=true;$("adminLock").hidden=true;$("adminContent").hidden=false;$("bannerInput").value=banner;renderAdmin()};
+window.saveBanner=()=>{banner=$("bannerInput").value.trim();persist();$("banner").textContent=banner;cloudSet("settings","main",{banner});alert("Banner saved.")};
+async function uploadImage(file){if(!file)return"";if(!file.type.startsWith("image/"))throw Error("Please choose an image file.");if(file.size>8*1024*1024)throw Error("Please choose an image smaller than 8 MB.");const bitmap=await createImageBitmap(file);const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();let quality=.78,data=canvas.toDataURL("image/jpeg",quality);while(data.length>850000&&quality>.35){quality-=.1;data=canvas.toDataURL("image/jpeg",quality)}if(data.length>700000)throw Error("This photo is too large for reliable Firebase saving. Choose a smaller photo.");return data}
+window.addProduct=async()=>{try{const name=$("pName").value.trim(),price=Number($("pPrice").value),mrp=Number($("pMrp").value)||price,stock=Number($("pStock").value),low=Number($("pLow").value)||3;if(!name||!Number.isFinite(price)||price<=0||stock<0)return alert("Enter a product name, valid price and stock.");const file=$("pCamera").files[0]||$("pGallery").files[0];let img=$("pImageUrl").value.trim();if(file)img=await uploadImage(file);if(!img)img="https://placehold.co/500x350?text=NK+Ladies+Corner";const p={id:Date.now(),name,cat:$("pCat").value,price,mrp,stock,low,img};products.unshift(p);persist();await cloudSet("products",p.id,p);renderCatalog();renderAdmin();["pName","pPrice","pMrp","pImageUrl"].forEach(x=>$(x).value="");$("pCamera").value="";$("pGallery").value="";$("photoChoice").textContent="No photo selected.";alert("Product added.")}catch(e){alert(e.message||"Could not add product.")}};
+window.deleteProduct=async id=>{if(!confirm("Delete this product?"))return;products=products.filter(p=>p.id!==id);cart=cart.filter(i=>i.id!==id);persist();await cloudDelete("products",id);renderCatalog();renderCart();renderAdmin()};
+window.updateStock=async(id,delta)=>{const p=products.find(x=>x.id===id);if(!p)return;p.stock=Math.max(0,(p.stock||0)+delta);persist();await cloudSet("products",p.id,p);renderCatalog();renderAdmin()};
+window.addDeal=async()=>{const title=$("dTitle").value.trim(),link=safeUrl($("dLink").value.trim());if(!title||link==="#")return alert("Enter a deal title and valid http/https link.");const d={id:Date.now(),title,price:$("dPrice").value.trim()||"Special offer",link,img:$("dImg").value.trim()};deals.unshift(d);persist();await cloudSet("deals",d.id,d);renderDeals();renderAdmin();["dTitle","dPrice","dLink","dImg"].forEach(x=>$(x).value="")};
+window.deleteDeal=async id=>{if(!confirm("Delete this deal?"))return;deals=deals.filter(d=>d.id!==id);persist();await cloudDelete("deals",id);renderDeals();renderAdmin()};
+window.recordSale=async()=>{const phone=$("salePhone").value.replace(/\D/g,""),amount=Number($("saleAmount").value),redeem=Number($("redeemPoints").value)||0;const m=members.find(x=>x.phone===phone);if(!m)return alert("Customer not found. Ask them to create a member account first.");if(!Number.isFinite(amount)||amount<0||redeem<0||redeem>(m.points||0))return alert("Check purchase amount and redemption points.");const earned=Math.floor(amount/10);m.points=(m.points||0)-redeem+earned;persist();await cloudSet("members",phone,m);renderMember();renderAdmin();alert(`Purchase recorded. ${earned} points earned; ${redeem} points redeemed. New balance: ${m.points}.`)};
+window.changePin=()=>{const np=$("newPin").value.trim();if(np.length<6)return alert("Use at least 6 characters.");pin=np;persist();$("newPin").value="";alert("PIN changed on this browser.")};
+function renderAdmin(){$("adminProducts").innerHTML="<h4 style='font-size:13px;margin:12px 0 5px'>Inventory & stock</h4>"+products.map(p=>`<div class="adminrow"><span><b>${esc(p.name)}</b><br>₹${p.price} • ${p.stock} in stock ${p.stock<=p.low?"• LOW":""}</span><span style="display:flex;gap:4px;align-items:center"><button class="danger" onclick="updateStock(${p.id},-1)">−</button><button class="danger" onclick="updateStock(${p.id},1)">+</button><button class="danger" onclick="deleteProduct(${p.id})">Delete</button></span></div>`).join("");$("adminDeals").innerHTML=deals.map(d=>`<div class="adminrow"><span>${esc(d.title)}</span><button class="danger" onclick="deleteDeal(${d.id})">Delete</button></div>`).join("");$("adminMembers").innerHTML="<b>Members & points</b>"+(members.length?members.map(m=>`<div class="adminrow"><span>${esc(m.name)} • ${esc(m.phone)}</span><b>${m.points||0} pts</b></div>`).join(""):"<p>No members yet.</p>")}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
+["pCamera","pGallery"].forEach(id=>$(id).addEventListener("change",()=>{const f=$(id).files[0];if(f){const other=id==="pCamera"?"pGallery":"pCamera";$(other).value="";$("photoChoice").textContent="Selected: "+f.name;}}));
+renderAll();if(db)loadCloud();
+</script>
+</body>
+</html>
