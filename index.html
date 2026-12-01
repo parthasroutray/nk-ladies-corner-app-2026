@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e84c91">
+<title>NK LADIES CORNER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff7fb;color:#333}
+header{background:linear-gradient(120deg,#e84c91,#ff9bc5);color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:27px;letter-spacing:1px}
+header p{margin:8px 0 0}
+nav{display:flex;justify-content:space-around;background:white;padding:13px;position:sticky;top:0;box-shadow:0 2px 8px #ddd;z-index:5}
+nav a{color:#c52e75;text-decoration:none;font-weight:bold;font-size:13px}
+.container{padding:15px;max-width:900px;margin:auto}
+h2{color:#c52e75}
+input,select,button{padding:12px;border:1px solid #e6b4cd;border-radius:9px;font-size:15px}
+input{width:100%;margin:6px 0}
+button{background:#e84c91;color:white;border:0;font-weight:bold;cursor:pointer}
+.categories{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.categories button{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 9px #ead5e0;padding:10px}
+.product img{width:100%;height:135px;object-fit:cover;border-radius:9px;background:#f8e5ee}
+.product h3{font-size:15px;margin:9px 0 5px}
+.price{color:#d32f78;font-weight:bold}
+.small{font-size:12px;color:#777}
+section{margin-bottom:25px}
+.panel{background:white;padding:15px;border-radius:13px;margin:12px 0;box-shadow:0 2px 8px #eee}
+footer{text-align:center;background:#f9d7e7;padding:20px;color:#87345a}
+#admin{display:none}
+#chat{position:fixed;right:15px;bottom:18px;border-radius:50%;width:58px;height:58px;font-size:23px;box-shadow:0 3px 12px #aaa}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NK LADIES CORNER</h1>
+<p>Your Style • Your Choice • Your Happiness</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#offers">Offers</a>
+<a href="#admin">Admin</a>
+</nav>
+
+<div class="container">
+
+<section id="home">
+<h2>Welcome to NK LADIES CORNER</h2>
+<p>Discover beautiful accessories, jewellery and cosmetics at our shop.</p>
+<input id="search" placeholder="Search your favourite products..." oninput="renderProducts()">
+</section>
+
+<section id="products">
+<h2>Our Collection</h2>
+<div class="categories" id="categories"></div>
+<div class="grid" id="productGrid"></div>
+</section>
+
+<section id="offers">
+<div class="panel">
+<h2>Special Offers</h2>
+<p>Visit our shop for exciting collections and offers!</p>
+</div>
+</section>
+
+<section id="admin">
+<div class="panel">
+<h2>Shop Admin</h2>
+<input id="password" type="password" placeholder="Admin password">
+<button onclick="login()">Login</button>
+<div id="adminPanel" style="display:none">
+<h3>Add New Product</h3>
+<input id="pname" placeholder="Product name">
+<input id="pprice" type="number" placeholder="Price">
+<select id="pcategory">
+<option>Bangles</option><option>Bracelets</option>
+<option>Chains</option><option>Mangalsutra</option>
+<option>Alata & Bindi</option><option>Deo & Fragrance</option>
+<option>Cosmetics</option><option>Jewelry</option>
+</select>
+<input id="pimage" placeholder="Image URL (optional)">
+<input id="pstock" type="number" placeholder="Stock quantity">
+<button onclick="addProduct()">Add Product</button>
+<h3>Inventory</h3>
+<div id="inventory"></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<button id="chat" onclick="assistant()">💬</button>
+
+<footer>
+<strong>NK LADIES CORNER</strong>
+<p>Parabil, Kandarpur, Cuttack, Odisha</p>
+<p>Thank you for visiting us!</p>
+</footer>
+
+<script>
+const defaults=[
+{name:"Bangles",price:150,category:"Bangles",stock:10},
+{name:"Mangalsutra",price:250,category:"Mangalsutra",stock:10},
+{name:"Fancy Chain",price:300,category:"Chains",stock:10},
+{name:"Golden Mangalsutra",price:450,category:"Mangalsutra",stock:10},
+{name:"Clutcher",price:50,category:"Jewelry",stock:10},
+{name:"Lipstick",price:180,category:"Cosmetics",stock:10},
+{name:"Nail Colour",price:80,category:"Cosmetics",stock:10},
+{name:"Golden Set",price:150,category:"Bangles",stock:10}
+];
+
+let products=JSON.parse(localStorage.getItem("nkproducts")||"null")||defaults;
+let selected="All";
+
+function save(){
+localStorage.setItem("nkproducts",JSON.stringify(products));
+}
+
+function renderCategories(){
+let cats=["All",...new Set(products.map(p=>p.category))];
+document.getElementById("categories").innerHTML=cats.map(c=>
+`<button onclick="selected='${c}';renderProducts()">${c}</button>`
+).join("");
+}
+
+function renderProducts(){
+renderCategories();
+let q=document.getElementById("search").value.toLowerCase();
+let items=products.filter(p=>
+(selected==="All"||p.category===selected)&&
+p.name.toLowerCase().includes(q)&&p.stock>0
+);
+document.getElementById("productGrid").innerHTML=items.map(p=>`
+<div class="product">
+<img src="${p.image||'https://placehold.co/300x200/f8dce9/9d3768?text=NK+Ladies+Corner'}" alt="${p.name}">
+<h3>${p.name}</h3>
+<div class="price">₹${p.price}</div>
+<p class="small">${p.category} • In Stock: ${p.stock}</p>
+</div>`).join("")||"<p>No products found.</p>";
+}
+
+function login(){
+if(document.getElementById("password").value==="NK@12345"){
+document.getElementById("adminPanel").style.display="block";
+renderInventory();
+}else alert("Incorrect password");
+}
+
+function addProduct(){
+let name=document.getElementById("pname").value.trim();
+let price=Number(document.getElementById("pprice").value);
+let category=document.getElementById("pcategory").value;
+let image=document.getElementById("pimage").value.trim();
+let stock=Number(document.getElementById("pstock").value);
+if(!name||price<=0||stock<0)return alert("Enter valid product details");
+products.push({name,price,category,image,stock});
+save();renderProducts();renderInventory();
+alert("Product added!");
+}
+
+function renderInventory(){
+document.getElementById("inventory").innerHTML=products.map((p,i)=>`
+<div class="panel">
+<strong>${p.name}</strong> — ₹${p.price}<br>
+Stock: ${p.stock}
+<button onclick="changeStock(${i},1)">+</button>
+<button onclick="changeStock(${i},-1)">-</button>
+<button onclick="removeProduct(${i})">Delete</button>
+</div>`).join("");
+}
+
+function changeStock(i,n){
+products[i].stock=Math.max(0,products[i].stock+n);
+save();renderProducts();renderInventory();
+}
+
+function removeProduct(i){
+if(confirm("Delete this product?")){
+products.splice(i,1);save();renderProducts();renderInventory();
+}
+}
+
+function assistant(){
+let q=prompt("Welcome to NK Assistant! Ask about our products or prices:");
+if(!q)return;
+alert("Thank you for contacting NK LADIES CORNER! Please visit our shop for product details and availability.");
+}
+
+renderProducts();
+</script>
+</body>
+</html>
